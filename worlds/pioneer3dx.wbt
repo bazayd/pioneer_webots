@@ -1,0 +1,72 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/factory/containers/protos/CardboardBox.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/adept/pioneer3/protos/Pioneer3dx.proto"
+
+WorldInfo {
+  info [
+    "Pioneer 3DX (Adept Mobile Robots)"
+    "This two-wheel, two-motor differential drive robot has in addition a rear caster wheel"
+    "It is programmed to perform a simple obstacle avoidance behavior based on the values sensed by its 16 sonars"
+  ]
+  title "Pioneer 3-DX with blinking LEDs moving according to a Braitenberg rule"
+  basicTimeStep 8
+}
+Viewpoint {
+  fieldOfView 0.660595
+  orientation 0.024818400752841235 -0.9905768233901496 -0.1346907715708529 5.9152455573867195
+  position -17.084263346963727 3.2798898022721135 8.003698726160417
+  follow "Pioneer 3-DX"
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 6 6
+  floorTileSize 2 2
+  wallThickness 0.1
+  wallHeight 0.4
+  wallAppearance PBRAppearance {
+    baseColorMap ImageTexture {
+      url [
+        "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/default/worlds/textures/red_brick_wall.jpg"
+      ]
+    }
+    roughness 1
+    metalness 0
+    textureTransform TextureTransform {
+      scale 11 13
+    }
+  }
+}
+CardboardBox {
+  translation -1.48831 -0.352735 0.15
+  size 0.3 0.6 0.3
+}
+DEF PIONEER_3DX Pioneer3dx {
+  hidden position_0_0 0.00013940331334955233
+  hidden position_0_1 3058.415967763161
+  hidden position_0_2 2844.8341274135
+  hidden linearVelocity_0 0.500936672172811 0.10050070550864758 5.3881486313448416e-06
+  hidden angularVelocity_0 -1.8261436127391945e-05 0.00011763231159715872 -0.00010055187611444715
+  hidden rotation_1 0.5774039255514795 -0.5773234391410221 -0.5773234391362645 2.0943145173295674
+  hidden position_1_0 -4729.769164420509
+  hidden linearVelocity_1 0.5009243877703564 0.10050535932397532 2.120137167333697e-05
+  hidden angularVelocity_1 5.1513737775833515e-05 0.00013162556441706605 -0.0020122848333632474
+  hidden rotation_2 -1 0 0 4.813813421459756
+  hidden linearVelocity_2 0.5009206738520895 0.10051173972416863 2.224609412315258e-05
+  hidden angularVelocity_2 -2.681349013771106 13.357676649746907 -0.002161143800609002
+  hidden rotation_4 -0.7068546083206813 0.7068546485290067 0.026703343400232418 3.194986738278357
+  hidden linearVelocity_4 0.5009540601879089 0.10049884576925741 -9.822102445987335e-07
+  hidden angularVelocity_4 -1.0305676411473268 5.137784002133108 -0.00010743371809136292
+  hidden rotation_9 -0.7064484819046384 0.7064485211172944 0.0431396502746545 3.2278185795136425
+  hidden linearVelocity_9 0.5009051818278051 0.10050053169909776 -2.612729063151847e-06
+  hidden angularVelocity_9 -1.0305658093400671 5.137775080836851 -0.00010606058738820348
+  translation -1.043353130737484 2.4740932354690397 0.096829490877621
+  rotation 0.01854635444413363 -0.18680874267545275 0.9822212207017568 0.20151899896164902
+  controller "pioneer_collision_avoidance_forward"
+}
